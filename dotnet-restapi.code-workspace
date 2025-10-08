@@ -1,0 +1,33 @@
+{
+	"folders": [
+		{
+			"name": "dotnet-restapi",
+			"path": "/projects/dotnet-restapi"
+		}
+	],
+	"extensions": {
+		"recommendations": [
+			"redhat.vscode-yaml",
+			"mhutchie.git-graph",
+			"eamodio.gitlens",
+			"streetsidesoftware.code-spell-checker",
+			"johnpapa.winteriscoming",
+			"cnshenj.vscode-task-manager",
+            "ms-dotnettools.vscode-dotnet-runtime",
+            "muhammad-sammy.csharp"
+		]
+	},
+	"settings": {
+		"workbench.colorTheme": "Winter is Coming (Dark Black)",
+		"workbench.preferredDarkColorTheme": "Winter is Coming (Dark Blue)",
+		"workbench.preferredLightColorTheme": "Winter is Coming (Light)",
+		"editor.wordWrap": "on",
+		"files.autoSave": "off",
+		"dotnetAcquisitionExtension.existingDotnetPath": [
+        {
+            "extensionId": "muhammad-sammy.csharp",
+            "path": "/usr/bin/dotnet"
+        }
+    ]
+	}
+}

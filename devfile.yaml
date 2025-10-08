@@ -28,7 +28,7 @@ components:
           name: 'api-endpoint'
           protocol: https
           targetPort: 5154
-          path: '/api/weatherforecast'
+          path: '/controller'
   - name: prep-workspace
     container:
       args:

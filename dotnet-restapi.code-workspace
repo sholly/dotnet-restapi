@@ -14,7 +14,8 @@
 			"johnpapa.winteriscoming",
 			"cnshenj.vscode-task-manager",
             "ms-dotnettools.vscode-dotnet-runtime",
-            "muhammad-sammy.csharp"
+            "muhammad-sammy.csharp",
+			"ms-mssql.mssql"
 		]
 	},
 	"settings": {

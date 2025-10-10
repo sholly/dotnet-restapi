@@ -13,10 +13,16 @@ dotnet add package Microsoft.EntityFrameworkCore.Tools
 dotnet tool install --global dotnet-ef
 ```
 
-Now run the `dotnet ef` migration tool:
+Now run the `dotnet ef` migration tool and bootstrap the database. 
+
+Generate the Initial database migration code: 
 
 `dotnet ef migrations add InitialCreate`
 
-`dotnet ef database update`
+Use the database migration code to bootstrap the database and tables: 
+
+`dotnet-ef database update`
+
+The devfile has tasks for every step except the 'migrations add InitialCreate' step. 
 
 

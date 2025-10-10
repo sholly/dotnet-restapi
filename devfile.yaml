@@ -137,33 +137,50 @@ commands:
       commandLine: "dotnet restore"
       group:
         kind: build
-  - id: 2-build
+
+  - id: 2-install-dotnet-ef
     exec:
-      label: 2.Build
+      label: 2. Install dotnet-ef
+      component: tools
+      workingDir: /projects/dotnet-restapi/src
+      commandLine: "dotnet tool install --global dotnet-ef"
+      group:
+        kind: build
+  - id: 3-build
+    exec:
+      label: 3.Build
       component: tools
       workingDir: /projects/dotnet-restapi/src
       commandLine: "dotnet build"
       group:
         kind: build
-  - id: 3-test
+  - id: 4-test
     exec:
-      label: 3.Test
+      label: 4.Test
       component: tools
       workingDir: /projects/dotnet-restapi/test
       commandLine: "dotnet test"
       group:
         kind: run
-  - id: 4-run
+  - id: 5-ef-migrate
     exec:
-      label: 4.Run
+      label: 5.EF Database Migration
+      component: tools
+      workingDir: /projects/dotnet-restapi/src
+      commandLine: "echo $PATH; /projects/home/.dotnet/tools/dotnet-ef database update"
+      group:
+        kind: run
+  - id: 6-run
+    exec:
+      label: 6.Run
       component: tools
       workingDir: /projects/dotnet-restapi/src
       commandLine: "dotnet run"
       group:
         kind: run
-  - id: 5-run-live-mode
+  - id: 7-run-live-mode
     exec:
-      label: 5.Run (Hot Reload)
+      label: 7.Run (Hot Reload)
       component: tools
       workingDir: /projects/dotnet-restapi/src
       commandLine: "dotnet watch run"

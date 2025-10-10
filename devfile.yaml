@@ -64,7 +64,7 @@ components:
         - name: ACCEPT_EULA
           value: "Y"
         - name: MSSQL_SA_PASSWORD
-          value: "P@ssword1"
+          value: 'P@ssw0rd1'
       volumeMounts:
         - name: mssql-db1
           path: /var/opt/mssql
@@ -97,7 +97,7 @@ components:
         - name: ACCEPT_EULA
           value: "Y"
         - name: MSSQL_SA_PASSWORD
-          value: "P@ssword1"
+          value: 'P@ssw0rd1'
         - name: MSSQL_TCP_PORT
           value: "1437"
       volumeMounts:

@@ -7,7 +7,19 @@
     <RootNamespace>dotnet_restapi</RootNamespace>
   </PropertyGroup>
 
+
   <ItemGroup>
+    <None Remove="Migrations\002-Create-Tables.sql" />
+  </ItemGroup>
+
+    <ItemGroup>
+    <EmbeddedResource Include="Migrations\002-Create-Tables.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DBUp" Version="5.0.41" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

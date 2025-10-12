@@ -1,6 +1,9 @@
 
 using dotnet_restapi.Models;
 using Microsoft.EntityFrameworkCore;
+using DbUp;
+using System.Reflection;
+using System.Drawing;
 
 namespace dotnet_restapi;
 
@@ -11,6 +14,7 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        var dbUpString = builder.Configuration.GetConnectionString("DBUpConnection");
 
         // Add services to the container.
 
@@ -19,8 +23,9 @@ public class Program
         builder.Services.AddOpenApi();
         builder.Services.AddDbContext<TodoContext>(opt => 
             opt.UseSqlServer(connectionString));
-        // builder.Services.AddDbContext<TodoContext>(opt =>
-        //     opt.UseInMemoryDatabase("TodoList"));
+
+        EnsureDatabase.For.SqlDatabase(connectionString);
+        RunMigration(connectionString);
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
@@ -41,5 +46,29 @@ public class Program
         app.MapControllers();
 
         app.Run();
+    }
+
+    static void RunMigration(string? connectionString)
+    {
+        var upgrader =
+            DeployChanges.To
+            .SqlDatabase(connectionString)
+            .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
+            .LogToConsole()
+            .Build();
+
+        var result = upgrader.PerformUpgrade();
+
+        if(!result.Successful){
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(result.Error);
+            Console.ResetColor();
+        } else {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Migration successful");
+            Console.ResetColor();
+        }
+
+
     }
 }

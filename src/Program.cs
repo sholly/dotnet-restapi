@@ -14,7 +14,6 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-        var dbUpString = builder.Configuration.GetConnectionString("DBUpConnection");
 
         // Add services to the container.
 

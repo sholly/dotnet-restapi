@@ -10,10 +10,14 @@
 
   <ItemGroup>
     <None Remove="Migrations\002-Create-Tables.sql" />
+    <None Remove="Migrations\003-Seed-TodoItems.sql" />
   </ItemGroup>
 
     <ItemGroup>
     <EmbeddedResource Include="Migrations\002-Create-Tables.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+        <EmbeddedResource Include="Migrations\003-Seed-TodoItems.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>

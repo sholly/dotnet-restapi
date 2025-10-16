@@ -9,3 +9,4 @@ Database Setup and Migration done by DBUp.  Note the SQL scripts in the Migratio
 
 
 
+`/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P P@ssword1`

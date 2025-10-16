@@ -4,7 +4,7 @@ metadata:
 components:
   - name: tools
     container:
-      image: quay.io/cgruver0/che/dot-net:ubi
+      image: quay.io/sholly/dot-net:ubi
       mountSources: true
       cpuRequest: 50m
       cpuLimit: 1000m

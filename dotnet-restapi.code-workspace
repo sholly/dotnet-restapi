@@ -15,7 +15,9 @@
 			"cnshenj.vscode-task-manager",
             "ms-dotnettools.vscode-dotnet-runtime",
             "muhammad-sammy.csharp",
-			"ms-mssql.mssql"
+			"ms-mssql.mssql",
+			"mtxr.sqltools",
+			"mtxr.sqltools-driver-mssql"
 		]
 	},
 	"settings": {
@@ -29,6 +31,26 @@
             "extensionId": "muhammad-sammy.csharp",
             "path": "/usr/bin/dotnet"
         }
-    ]
+	],
+	"sqltools.connections": [
+		{
+			"connectionTimeout": 15,
+			"mssqlOptions": {
+				"appName": "SQLTools",
+				"useUTC": true,
+				"encrypt": true,
+				"trustServerCertificate": true
+			},
+			"ssh": "Disabled",
+			"previewLimit": 50,
+			"server": "localhost",
+			"port": 1433,
+			"driver": "MSSQL",
+			"name": "sqlserver1",
+			"database": "master",
+			"username": "sa",
+			"password": "P@ssword1"
+		}
+	]
 	}
 }
